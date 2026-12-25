@@ -39,6 +39,7 @@ choices!(EditorTheme {
     GithubLight = "github-light",
     XcodeDark = "xcode-dark",
     XcodeLight = "xcode-light",
+    AzuDark = "azu-dark",
 });
 choices!(AutocompleteTrigger { Auto = "auto", Manual = "manual" });
 choices!(AutocompleteProvider {

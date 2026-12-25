@@ -243,8 +243,8 @@ function mapStreamTag(raw: string): string {
     .split(/\s+/)
     .filter(Boolean)
     .map((t) => {
-      // strip CodeMirror 5's "-2" / "-3" qualifiers
-      const base = t.replace(/-\d+$/, "");
+      // strip CodeMirror 5's "-2" / "-3" qualifiers and ".local" modifiers
+      const base = t.replace(/(?:-\d+|\.\w+)$/, "");
       switch (base) {
         case "variable":
           return "tok-variableName";

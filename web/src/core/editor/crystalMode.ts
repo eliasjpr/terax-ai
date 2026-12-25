@@ -55,6 +55,12 @@ const BUILTINS = set(
   "class_getter class_getter? class_getter! class_property class_property? class_property! class_setter def_clone def_equals def_equals_and_hash def_hash delegate forward_missing_to getter getter? getter! property property? property! raise record setter",
 );
 
+// Macros of the Azu framework that open a statement: `get "/hello"`.
+const AZU_MACROS = set(
+  "get post put patch delete ws validate prop state event mountable content_type subscribe broadcast presence_updates track_presence",
+);
+const AZU_CONTRACTS = set("expects ensures invariant");
+
 const IDENT = /^[a-z_\u00a0-\uffff][\w\u00a0-\uffff]*(?:[?!](?!=))?/;
 const TYPE = /^[A-Z][\w\u00a0-\uffff]*/;
 const NUMBER =
@@ -257,11 +263,11 @@ function readWord(
   if (member) return PSEUDO_METHODS.has(word) ? "keyword" : "property";
   if (stream.match(/^:(?!:)/)) {
     state.before = "start";
-    return "atom";
+    return "atom.local";
   }
   if (ATOMS.has(word)) {
     state.before = "value";
-    return "atom";
+    return "atom.standard";
   }
   // `getter end : Time` names a method after a keyword.
   if (
@@ -301,12 +307,24 @@ function readWord(
     stream.match(/^(?:\s+[\w:@"]|\()/, false)
   )
     return "builtin";
+  if (
+    AZU_MACROS.has(word) &&
+    !stream.string.slice(0, stream.start).trim() &&
+    stream.match(/^(?:\s+[\w:@"]|\s*$)/, false)
+  )
+    return "macroName";
+  if (
+    AZU_CONTRACTS.has(word) &&
+    !stream.string.slice(0, stream.start).trim() &&
+    stream.match(/^\(/, false)
+  )
+    return "macroName";
   return "variable";
 }
 
 function readName(stream: StringStream, state: CrystalState): string | null {
   // `def self.name` and `def Type.name` name what follows the dot.
-  if (stream.match(/^self(?=\.)/)) return "atom";
+  if (stream.match(/^self(?=\.)/)) return "atom.standard";
   if (stream.match(/^[A-Z]\w*(?=\.|::)/)) return "type";
   if (stream.match(/^(?:\.|::)/)) return "operator";
   if (stream.match(/^\{\{/, false)) {
@@ -366,7 +384,7 @@ function readCode(stream: StringStream, state: CrystalState): string | null {
   if (stream.match(TYPE)) {
     if (stream.match(/^:(?=\s)/)) {
       state.before = "start";
-      return "atom";
+      return "atom.local";
     }
     return "type";
   }
@@ -388,7 +406,7 @@ function readCode(stream: StringStream, state: CrystalState): string | null {
       return "meta";
     }
     stream.match(/^@@?[\w\u00a0-\uffff]*/);
-    return "property";
+    return "propertyName.local";
   }
   if (stream.match(/^\$(?:[~?]|\d+\??|[A-Za-z_]\w*)/)) return "variable-2";
   if (stream.match(':"')) return openQuote(state, '"', "atom");

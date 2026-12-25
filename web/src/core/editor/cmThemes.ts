@@ -1,6 +1,6 @@
 import type { Extension } from "@codemirror/state";
 import { tags as t } from "@lezer/highlight";
-import { createTheme } from "@uiw/codemirror-themes";
+import { type CreateThemeOptions, createTheme } from "@uiw/codemirror-themes";
 
 // Syntax palette shared by every locally-defined theme. The editor renders as
 // glass over the app surface, so `background`/`selection`/`caret` here are
@@ -32,6 +32,8 @@ export type Palette = {
   heading: string;
   link: string;
   invalid: string;
+  /** Finer tokens, on top of the shared ones. */
+  extra?: CreateThemeOptions["styles"];
 };
 
 function build(p: Palette): Extension {
@@ -116,6 +118,7 @@ function build(p: Palette): Extension {
       { tag: [t.strong], fontWeight: "bold" },
       { tag: [t.invalid], color: p.invalid },
       { tag: [t.meta, t.processingInstruction], color: p.comment },
+      ...(p.extra ?? []),
     ],
   });
 }
@@ -416,4 +419,41 @@ export const rosePineDawn = build({
   heading: "#907aa9",
   link: "#907aa9",
   invalid: "#b4637a",
+});
+
+// The code examples on azutoolkit.org.
+export const azuDark = build({
+  mode: "dark",
+  bg: "#0e0e0e",
+  fg: "#dedede",
+  caret: "#3dd2cc",
+  selection: "#1b4543",
+  lineHighlight: "#1c1c1c",
+  gutterFg: "#8e8e8a",
+  comment: "#8e8e8a",
+  keyword: "#ffb86b",
+  string: "#a5e6ad",
+  number: "#f7a8c4",
+  constant: "#c9b0ff",
+  func: "#ffe08a",
+  variable: "#dedede",
+  property: "#dedede",
+  type: "#6fe3dd",
+  operator: "#dedede",
+  tag: "#ffb86b",
+  attr: "#93c8ff",
+  attrValue: "#a5e6ad",
+  heading: "#6fe3dd",
+  link: "#8fe9e4",
+  invalid: "#ff9483",
+  extra: [
+    { tag: t.definition(t.variableName), color: "#ffe08a" },
+    { tag: t.macroName, color: "#ff9e8a" },
+    {
+      tag: [t.standard(t.variableName), t.standard(t.atom), t.bool, t.null],
+      color: "#ffb86b",
+    },
+    { tag: t.local(t.atom), color: "#dedede" },
+    { tag: t.local(t.propertyName), color: "#93c8ff" },
+  ],
 });

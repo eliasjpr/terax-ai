@@ -27,11 +27,11 @@ describe("crystal stream mode", () => {
   it("highlights definitions, types, and instance variables", () => {
     expect(read("def self.call(@id : Int64) : Nil").out).toEqual([
       ["def", "keyword"],
-      ["self", "atom"],
+      ["self", "atom.standard"],
       [".", "operator"],
       ["call", "def"],
       ["(", null],
-      ["@id", "property"],
+      ["@id", "propertyName.local"],
       [":", "operator"],
       ["Int64", "type"],
       [")", null],
@@ -96,7 +96,17 @@ describe("crystal stream mode", () => {
   it("allows keywords as names", () => {
     expect(read("getter end : Time").styles.end).toBe("variable");
     expect(read("range.end").styles.end).toBe("property");
-    expect(read("new(if: 1)").styles["if:"]).toBe("atom");
+    expect(read("new(if: 1)").styles["if:"]).toBe("atom.local");
+  });
+
+  it("marks Azu macros only where they open a statement", () => {
+    expect(read('get "/hello"').styles.get).toBe("macroName");
+    expect(read("validate name, size: 2..30").styles.validate).toBe(
+      "macroName",
+    );
+    expect(read("cache.get key").styles.get).toBe("property");
+    expect(read("get = 1").styles.get).toBe("variable");
+    expect(read("x = get key").styles.get).toBe("variable");
   });
 
   it("opens blocks for expressions but not for suffixes", () => {

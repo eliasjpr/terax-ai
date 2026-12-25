@@ -25,6 +25,7 @@ export const EDITOR_THEME_MODE: Record<EditorThemeId, "light" | "dark"> = {
   "github-light": "light",
   "xcode-dark": "dark",
   "xcode-light": "light",
+  "azu-dark": "dark",
 };
 
 export const EDITOR_THEME_LABELS: Record<EditorThemeId, string> = {
@@ -50,6 +51,7 @@ export const EDITOR_THEME_LABELS: Record<EditorThemeId, string> = {
   "github-light": "GitHub Light",
   "xcode-dark": "Xcode Dark",
   "xcode-light": "Xcode Light",
+  "azu-dark": "Azu Dark",
 };
 
 export const editorThemes = Object.keys(EDITOR_THEME_LABELS) as EditorThemeId[];

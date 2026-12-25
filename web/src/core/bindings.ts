@@ -1155,7 +1155,7 @@ export type DiskUsage = {
 
 export type EditorFormatter = "lsp" | "biome" | "prettier" | "ruff" | "rustfmt" | "gofmt" | "clang-format" | "shfmt" | "zigfmt" | "custom";
 
-export type EditorTheme = "auto" | "kanagawa" | "kanagawa-lotus" | "kanagawa-dragon" | "tokyo-night" | "catppuccin-mocha" | "catppuccin-latte" | "rose-pine" | "rose-pine-dawn" | "everforest" | "everforest-light" | "dracula" | "solarized-dark" | "solarized-light" | "nord" | "gruvbox-dark" | "atomone" | "aura" | "copilot" | "github-dark" | "github-light" | "xcode-dark" | "xcode-light";
+export type EditorTheme = "auto" | "kanagawa" | "kanagawa-lotus" | "kanagawa-dragon" | "tokyo-night" | "catppuccin-mocha" | "catppuccin-latte" | "rose-pine" | "rose-pine-dawn" | "everforest" | "everforest-light" | "dracula" | "solarized-dark" | "solarized-light" | "nord" | "gruvbox-dark" | "atomone" | "aura" | "copilot" | "github-dark" | "github-light" | "xcode-dark" | "xcode-light" | "azu-dark";
 
 export type Entry = {
 	name: string,

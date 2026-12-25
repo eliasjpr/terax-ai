@@ -9,6 +9,7 @@ import { nord } from "@uiw/codemirror-theme-nord";
 import { tokyoNight } from "@uiw/codemirror-theme-tokyo-night";
 import { xcodeDark, xcodeLight } from "@uiw/codemirror-theme-xcode";
 import {
+  azuDark,
   catppuccinLatte,
   catppuccinMocha,
   dracula,
@@ -49,4 +50,5 @@ export const EDITOR_THEME_EXT: Record<
   "github-light": githubLight,
   "xcode-dark": xcodeDark,
   "xcode-light": xcodeLight,
+  "azu-dark": azuDark,
 };

@@ -29,7 +29,7 @@ describe("crystal stream mode", () => {
       ["def", "keyword"],
       ["self", "atom.standard"],
       [".", "operator"],
-      ["call", "def"],
+      ["call", "def.function"],
       ["(", null],
       ["@id", "propertyName.local"],
       [":", "operator"],

@@ -1,4 +1,5 @@
 import type { StreamParser, StringStream } from "@codemirror/language";
+import { tags as t } from "@lezer/highlight";
 
 type Frame =
   // Opened by a keyword, closed by `end`. `macro` marks code that may contain
@@ -340,7 +341,7 @@ function readName(stream: StringStream, state: CrystalState): string | null {
     stream.match(METHOD_OPERATOR)
   ) {
     state.before = "value";
-    return "def";
+    return "def.function";
   }
   stream.next();
   return null;
@@ -480,6 +481,8 @@ function readCode(stream: StringStream, state: CrystalState): string | null {
 
 export const crystal: StreamParser<CrystalState> = {
   name: "crystal",
+  // `def.function` paints the name after `def` as a function.
+  tokenTable: { def: t.variableName },
   startState: () => ({
     frames: [],
     heredocs: [],

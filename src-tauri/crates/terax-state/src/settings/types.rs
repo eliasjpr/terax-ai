@@ -40,6 +40,8 @@ choices!(EditorTheme {
     XcodeDark = "xcode-dark",
     XcodeLight = "xcode-light",
     AzuDark = "azu-dark",
+    AyuMirage = "ayu-mirage",
+    Jellybeans = "jellybeans",
 });
 choices!(AutocompleteTrigger { Auto = "auto", Manual = "manual" });
 choices!(AutocompleteProvider {

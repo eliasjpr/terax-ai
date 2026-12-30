@@ -9,12 +9,14 @@ import { nord } from "@uiw/codemirror-theme-nord";
 import { tokyoNight } from "@uiw/codemirror-theme-tokyo-night";
 import { xcodeDark, xcodeLight } from "@uiw/codemirror-theme-xcode";
 import {
+  ayuMirage,
   azuDark,
   catppuccinLatte,
   catppuccinMocha,
   dracula,
   everforestDark,
   everforestLight,
+  jellybeans,
   kanagawa,
   kanagawaDragon,
   kanagawaLotus,
@@ -51,4 +53,6 @@ export const EDITOR_THEME_EXT: Record<
   "xcode-dark": xcodeDark,
   "xcode-light": xcodeLight,
   "azu-dark": azuDark,
+  "ayu-mirage": ayuMirage,
+  jellybeans,
 };
